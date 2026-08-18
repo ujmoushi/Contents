@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smooth Vector Superman</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(180deg, #1e3c72 0%, #2a5298 40%, #70a1ff 80%, #dfe9f3 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      user-select: none;
+    }
+
+    /* Soft Clouds - Slowed down */
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 100px;
+      opacity: 0.75;
+      filter: blur(1px);
+      animation: drift linear infinite;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .cloud1 {
+      width: 180px;
+      height: 50px;
+      top: 15%;
+      animation-duration: 22s; /* Slower */
+    }
+    .cloud1::before { width: 70px; height: 70px; top: -35px; left: 30px; }
+    .cloud1::after { width: 55px; height: 55px; top: -25px; left: 85px; }
+
+    .cloud2 {
+      width: 260px;
+      height: 70px;
+      top: 65%;
+      animation-duration: 32s; /* Slower */
+      animation-delay: -10s;
+      opacity: 0.5;
+    }
+    .cloud2::before { width: 100px; height: 100px; top: -50px; left: 40px; }
+    .cloud2::after { width: 80px; height: 80px; top: -35px; left: 120px; }
+
+    /* Flight Path - Slowed down to 18s */
+    .flight-path {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: flyAcross 18s ease-in-out infinite; /* Slower glide */
+      cursor: pointer;
+    }
+
+    /* Comic Speech Bubble */
+    .bubble {
+      position: absolute;
+      top: -65px;
+      left: 140px;
+      background: #ffffff;
+      border: 3px solid #111;
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #111;
+      white-space: nowrap;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.25);
+      z-index: 10;
+    }
+
+    .bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 30px;
+      border-width: 10px 8px 0 8px;
+      border-style: solid;
+      border-color: #111 transparent transparent transparent;
+    }
+
+    /* Animated SVG Hero */
+    .superman-svg {
+      width: 260px;
+      height: auto;
+      filter: drop-shadow(0 15px 10px rgba(0, 0, 0, 0.25));
+      animation: hoverBob 3.5s ease-in-out infinite alternate; /* Gentle float */
+    }
+
+    /* Cape Waving Animation */
+    .cape {
+      transform-origin: 90px 45px;
+      animation: waveCape 1.2s ease-in-out infinite alternate; /* Slower wave */
+    }
+
+    /* Speed Wind Streaks - Calmer */
+    .wind {
+      position: absolute;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 3px;
+      animation: streak linear infinite;
+    }
+    .wind1 { width: 140px; top: 35%; animation-duration: 3s; }
+    .wind2 { width: 90px; top: 50%; animation-duration: 2.2s; animation-delay: -1s; }
+    .wind3 { width: 180px; top: 42%; animation-duration: 3.8s; animation-delay: -1.8s; }
+
+    /* Turbo Boost Interaction */
+    .flight-path.boost {
+      animation: turboBoost 8s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(110vw); }
+      to { transform: translateX(-30vw); }
+    }
+
+    @keyframes streak {
+      from { transform: translateX(100vw); opacity: 0; }
+      50% { opacity: 0.7; }
+      to { transform: translateX(-20vw); opacity: 0; }
+    }
+
+    @keyframes flyAcross {
+      0% {
+        transform: translate(-320px, 40px) rotate(2deg);
+      }
+      50% {
+        transform: translate(45vw, -25px) rotate(-1.5deg);
+      }
+      100% {
+        transform: translate(110vw, 30px) rotate(3deg);
+      }
+    }
+
+    @keyframes hoverBob {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-10px) rotate(0.8deg); }
+    }
+
+    @keyframes waveCape {
+      0% { transform: rotate(0deg) skewY(0deg); }
+      100% { transform: rotate(-3deg) skewY(-2deg) scaleY(1.03); }
+    }
+
+    @keyframes turboBoost {
+      0% { transform: scale(1) translateX(0); }
+      20% { transform: scale(1.1) translateX(-40px) rotate(-4deg); }
+      100% { transform: scale(0.7) translateX(160vw) rotate(8deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Wind streaks -->
+  <div class="wind wind1"></div>
+  <div class="wind wind2"></div>
+  <div class="wind wind3"></div>
+
+  <!-- Background Clouds -->
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+
+  <!-- Superman & Speech Bubble -->
+  <div class="flight-path" id="superman-flight">
+    <div class="bubble" id="super-dialog">Cruising smooth... ☁️<br><span style="font-size:10px; color:#666; font-weight: normal;">(click to boost)</span></div>
+    
+    <svg class="superman-svg" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0077b6" />
+          <stop offset="100%" stop-color="#023e8a" />
+        </linearGradient>
+        <linearGradient id="capeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#b7094c" />
+          <stop offset="100%" stop-color="#e63946" />
+        </linearGradient>
+      </defs>
+
+      <!-- Flowing Red Cape -->
+      <path class="cape" d="M 95,45 C 50,40 10,25 0,15 C 20,45 15,65 0,85 C 40,75 80,68 110,60 Z" fill="url(#capeGrad)" />
+
+      <!-- Left / Bottom Arm -->
+      <path d="M 125,58 L 155,68 Q 165,70 170,64 L 160,54 Z" fill="#023e8a" />
+      <circle cx="168" cy="63" r="7" fill="#f4a261" />
+
+      <!-- Legs & Red Boots -->
+      <path d="M 85,50 L 30,50 L 30,62 L 75,62 Z" fill="#023e8a" />
+      <path d="M 30,50 L 5,50 L 0,56 L 30,62 Z" fill="#b7094c" />
+
+      <path d="M 90,42 L 35,42 L 35,56 L 85,56 Z" fill="url(#suitGrad)" />
+      <path d="M 35,42 L 10,42 L 5,49 L 35,56 Z" fill="#d90429" />
+
+      <!-- Red Trunks & Gold Belt -->
+      <path d="M 75,40 L 95,40 L 90,60 L 70,60 Z" fill="#d90429" />
+      <rect x="90" y="40" width="8" height="20" rx="2" fill="#ffb703" />
+
+      <!-- Main Torso -->
+      <path d="M 95,36 Q 130,30 150,38 L 140,62 Q 115,64 95,58 Z" fill="url(#suitGrad)" />
+
+      <!-- 'S' Shield Crest -->
+      <polygon points="120,40 138,40 144,48 132,58 118,48" fill="#ffb703" stroke="#d90429" stroke-width="2.5" />
+      <path d="M 125,43 Q 133,42 133,46 Q 133,50 126,51 Q 135,53 133,56" fill="none" stroke="#d90429" stroke-width="2.5" stroke-linecap="round" />
+
+      <!-- Head & Neck -->
+      <path d="M 142,42 L 152,38 L 158,46 L 146,50 Z" fill="#e07a5f" />
+      <path d="M 150,34 Q 165,33 170,41 Q 168,48 156,48 Z" fill="#f4a261" />
+      <path d="M 148,35 Q 155,26 170,30 Q 174,36 166,38 Q 160,32 153,35 Z" fill="#111" />
+      <path d="M 166,35 Q 168,40 163,41" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" />
+
+      <!-- Lead Fist & Arm -->
+      <path d="M 135,36 L 205,32 Q 220,32 225,38 L 145,46 Z" fill="url(#suitGrad)" />
+      <path d="M 220,30 C 232,30 236,36 234,42 C 228,45 220,42 218,36 Z" fill="#f4a261" />
+      <circle cx="228" cy="34" r="3" fill="#e07a5f" />
+    </svg>
+  </div>
+
+  <script>
+    const hero = document.getElementById('superman-flight');
+    const bubble = document.getElementById('super-dialog');
+    const quotes = [
+      "FASTER THAN SOUND! ",
+      "ENJOYING THE VIEW... ",
+  "HOVERING IN PEACE...",
+      "SUPERSONIC MODE! "
+    ];
+
+    hero.addEventListener('click', () => {
+      if (!hero.classList.contains('boost')) {
+        bubble.innerHTML = quotes[Math.floor(Math.random() * quotes.length)];
+        hero.classList.add('boost');
+        setTimeout(() => {
+          hero.classList.remove('boost');
+          bubble.innerHTML = "Cruising smooth... ☁️<br><span style='font-size:10px; color:#666; font-weight: normal;'>(click to boost)</span>";
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
